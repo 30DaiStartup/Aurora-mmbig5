@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Prism-Ocean Framework | Talent Re-Organization Tool</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons (Phosphor Icons) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f5f5f4; /* Stone-100 */
+            color: #44403c; /* Stone-700 */
+        }
+        h1, h2, h3, h4, blockquote {
+            font-family: 'Merriweather', serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        /* Custom Range Slider Styling */
+        input[type=range] {
+            -webkit-appearance: none; 
+            background: transparent; 
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #44403c;
+            cursor: pointer;
+            margin-top: -8px; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #d6d3d1;
+            border-radius: 2px;
+        }
+        .card-active {
+            border-color: #ea580c; /* Orange-600 */
+            background-color: #fff7ed; /* Orange-50 */
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.5s ease-out forwards;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+
+    <!-- Chosen Palette: Stone (Neutral Base), Orange (Missionary/Heat), Slate (Mercenary/Cold Steel) -->
+    <!-- Application Structure Plan:
+         1. Hero: Context setting.
+         2. THE PRISM DECODER (New Core Feature): Interactive Big 5 inputs -> M&M Output. This is the primary "Tool" for the user.
+         3. Archetype Deep Dive: Radar chart to explain the theoretical ideal states.
+         4. Org Design: Visualizing where the calculated profiles fit (Pods).
+         5. Tactics: OODA loop execution.
+    -->
+    <!-- Visualization & Content Choices:
+         - Interactive Sliders (OCEAN): Best way to input "Prism" report data.
+         - Dynamic Text Generation: Instantly translates abstract "Big 5" scores into specific M&M advice.
+         - Radar Chart: For comparing Ideal vs. Actual.
+         - CSS Grid Org Chart: To visualize the "Re-Org" outcome.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+</head>
+<body class="antialiased text-stone-800">
+
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-stone-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center gap-2">
+                    <i class="ph-fill ph-prism text-orange-600 text-2xl"></i>
+                    <span class="text-xl font-bold text-stone-800 tracking-tight font-serif">Prism<span class="text-orange-600">Ocean</span></span>
+                </div>
+                <div class="flex items-center space-x-6 hidden md:flex text-sm font-medium text-stone-600">
+                    <a href="index.html" class="hover:text-orange-600 transition-colors">← M&M Framework</a>
+                    <a href="#decoder" class="hover:text-orange-600 transition-colors">The Decoder</a>
+                    <a href="#mindsets" class="hover:text-orange-600 transition-colors">Mindsets</a>
+                    <a href="#org-design" class="hover:text-orange-600 transition-colors">Org Design</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="bg-stone-100 py-12 border-b border-stone-200">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-stone-900 mb-6">
+                Operationalize Your Culture
+            </h1>
+            <p class="text-lg text-stone-600 mb-8 max-w-2xl mx-auto leading-relaxed">
+                You have the "Prism" reports for your team. Now, how do you use that data? 
+                Use this tool to translate <strong>Big Five (OCEAN)</strong> personality traits into <strong>Missionary & Mercenary</strong> profiles to design high-performance Pods.
+            </p>
+            <a href="#decoder" class="inline-flex items-center gap-2 px-6 py-3 bg-stone-900 text-white font-medium rounded-lg hover:bg-stone-800 transition-colors shadow-lg">
+                <i class="ph-bold ph-sliders-horizontal"></i> Start Analysis
+            </a>
+        </div>
+    </header>
+
+    <!-- SECTION 1: THE PRISM-OCEAN DECODER (Main Tool) -->
+    <section id="decoder" class="py-16 bg-white scroll-mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="flex flex-col md:flex-row gap-4 items-end justify-between mb-8 border-b border-stone-100 pb-4">
+                <div>
+                    <h2 class="text-3xl font-bold text-stone-900 flex items-center gap-2">
+                        <span class="bg-orange-600 text-white w-8 h-8 rounded flex items-center justify-center text-lg font-sans">1</span>
+                        The Prism Decoder
+                    </h2>
+                    <p class="text-stone-500 mt-2">Input an employee's Ocean scores to reveal their M&M Profile.</p>
+                </div>
+                <button onclick="resetSliders()" class="text-sm text-stone-400 hover:text-orange-600 underline">Reset to Neutral</button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                <!-- INPUT COLUMN: OCEAN Sliders -->
+                <div class="lg:col-span-5 bg-stone-50 p-6 rounded-xl border border-stone-200 shadow-inner">
+                    <h3 class="font-bold text-stone-900 mb-6 uppercase tracking-wider text-sm">Employee Prism Profile</h3>
+                    
+                    <!-- Openness -->
+                    <div class="mb-6 group">
+                        <div class="flex justify-between mb-2">
+                            <label class="font-bold text-stone-700">Openness</label>
+                            <span class="text-sm font-mono bg-white px-2 rounded border border-stone-200" id="val-o">50%</span>
+                        </div>
+                        <input type="range" min="0" max="100" value="50" class="w-full h-2 bg-stone-200 rounded-lg appearance-none cursor-pointer accent-stone-800" id="input-o" oninput="updateAnalysis()">
+                        <p class="text-xs text-stone-500 mt-1">High: Visionary, Creative | Low: Concrete, Routine</p>
+                    </div>
+
+                    <!-- Conscientiousness -->
+                    <div class="mb-6 group">
+                        <div class="flex justify-between mb-2">
+                            <label class="font-bold text-stone-700">Conscientiousness</label>
+                            <span class="text-sm font-mono bg-white px-2 rounded border border-stone-200" id="val-c">50%</span>
+                        </div>
+                        <input type="range" min="0" max="100" value="50" class="w-full h-2 bg-stone-200 rounded-lg appearance-none cursor-pointer accent-stone-800" id="input-c" oninput="updateAnalysis()">
+                        <p class="text-xs text-stone-500 mt-1">High: Disciplined, Organized | Low: Spontaneous, Flexible</p>
+                    </div>
+
+                    <!-- Extraversion -->
+                    <div class="mb-6 group">
+                        <div class="flex justify-between mb-2">
+                            <label class="font-bold text-stone-700">Extraversion</label>
+                            <span class="text-sm font-mono bg-white px-2 rounded border border-stone-200" id="val-e">50%</span>
+                        </div>
+                        <input type="range" min="0" max="100" value="50" class="w-full h-2 bg-stone-200 rounded-lg appearance-none cursor-pointer accent-stone-800" id="input-e" oninput="updateAnalysis()">
+                        <p class="text-xs text-stone-500 mt-1">High: Social, Assertive | Low: Reserved, Reflective</p>
+                    </div>
+
+                    <!-- Agreeableness -->
+                    <div class="mb-6 group">
+                        <div class="flex justify-between mb-2">
+                            <label class="font-bold text-stone-700">Agreeableness</label>
+                            <span class="text-sm font-mono bg-white px-2 rounded border border-stone-200" id="val-a">50%</span>
+                        </div>
+                        <input type="range" min="0" max="100" value="50" class="w-full h-2 bg-stone-200 rounded-lg appearance-none cursor-pointer accent-stone-800" id="input-a" oninput="updateAnalysis()">
+                        <p class="text-xs text-stone-500 mt-1">High: Consensus, Harmony | Low: Challenger, Direct</p>
+                    </div>
+
+                    <!-- Neuroticism -->
+                    <div class="mb-2 group">
+                        <div class="flex justify-between mb-2">
+                            <label class="font-bold text-stone-700">Neuroticism</label>
+                            <span class="text-sm font-mono bg-white px-2 rounded border border-stone-200" id="val-n">50%</span>
+                        </div>
+                        <input type="range" min="0" max="100" value="50" class="w-full h-2 bg-stone-200 rounded-lg appearance-none cursor-pointer accent-stone-800" id="input-n" oninput="updateAnalysis()">
+                        <p class="text-xs text-stone-500 mt-1">High: Sensitive, Passionate | Low: Stable, Resilient</p>
+                    </div>
+                </div>
+
+                <!-- OUTPUT COLUMN: Dynamic Analysis -->
+                <div class="lg:col-span-7 space-y-6">
+                    
+                    <!-- Result Card -->
+                    <div class="bg-stone-900 text-white rounded-xl p-6 shadow-xl relative overflow-hidden">
+                        <div class="absolute top-0 right-0 p-4 opacity-10">
+                            <i class="ph-fill ph-fingerprint text-9xl"></i>
+                        </div>
+                        
+                        <div class="relative z-10">
+                            <h4 class="text-stone-400 text-xs font-bold uppercase tracking-widest mb-1">Dominant Archetype</h4>
+                            <h2 class="text-3xl font-serif font-bold mb-4" id="result-title">Balanced Explorer</h2>
+                            
+                            <div class="flex gap-4 mb-6">
+                                <div class="flex-1">
+                                    <div class="flex justify-between text-xs mb-1 text-orange-300">
+                                        <span>Missionary Score</span>
+                                        <span id="score-miss">50%</span>
+                                    </div>
+                                    <div class="h-2 bg-stone-700 rounded-full overflow-hidden">
+                                        <div id="bar-miss" class="h-full bg-orange-500 transition-all duration-500" style="width: 50%"></div>
+                                    </div>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex justify-between text-xs mb-1 text-slate-300">
+                                        <span>Mercenary Score</span>
+                                        <span id="score-merc">50%</span>
+                                    </div>
+                                    <div class="h-2 bg-stone-700 rounded-full overflow-hidden">
+                                        <div id="bar-merc" class="h-full bg-slate-400 transition-all duration-500" style="width: 50%"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <p class="text-stone-300 leading-relaxed text-sm" id="result-desc">
+                                Adjust the sliders to see how personality traits map to the Missionary (Idealist) vs. Mercenary (Pragmatist) dichotomy.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Tactical Recommendations Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Role Fit -->
+                        <div class="bg-white border border-stone-200 p-5 rounded-lg">
+                            <div class="flex items-center gap-2 mb-2 text-stone-900 font-bold">
+                                <i class="ph-duotone ph-briefcase text-orange-600"></i> Best Role Fit
+                            </div>
+                            <p class="text-sm text-stone-600" id="rec-role">Waiting for input...</p>
+                        </div>
+                        
+                        <!-- Watch Out For -->
+                        <div class="bg-white border border-stone-200 p-5 rounded-lg border-l-4 border-l-red-400">
+                            <div class="flex items-center gap-2 mb-2 text-stone-900 font-bold">
+                                <i class="ph-duotone ph-warning text-red-500"></i> The Risk Factor
+                            </div>
+                            <p class="text-sm text-stone-600" id="rec-risk">Waiting for input...</p>
+                        </div>
+                    </div>
+
+                    <!-- Coaching Tip -->
+                    <div class="bg-orange-50 border border-orange-100 p-4 rounded-lg flex gap-3">
+                        <i class="ph-fill ph-lightbulb text-orange-500 text-xl flex-shrink-0 mt-1"></i>
+                        <div>
+                            <h5 class="text-sm font-bold text-orange-800">Coaching Strategy</h5>
+                            <p class="text-xs text-orange-700 mt-1 leading-relaxed" id="rec-coach">
+                                Adjust sliders to generate a coaching strategy.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: THEORETICAL FRAMEWORK (Radar) -->
+    <section id="mindsets" class="py-16 bg-stone-50 border-t border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Text Content -->
+                <div>
+                    <h2 class="text-3xl font-bold text-stone-900 mb-4">Why This Matters</h2>
+                    <p class="text-stone-600 mb-6">
+                        Most organizations fail because they hire too many "Pure Missionaries" (who create the Frozen Middle via consensus) or "Pure Mercenaries" (who create toxic, short-term cultures). 
+                    </p>
+                    <p class="text-stone-600 mb-6">
+                        The goal of your re-org is not to find "perfect" people, but to <strong>balance the pod</strong>. If you have a visionary leader (Missionary), pair them with a ruthless executor (Mercenary).
+                    </p>
+                    
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <div class="bg-orange-100 p-2 rounded text-orange-700"><i class="ph-bold ph-heart"></i></div>
+                            <div>
+                                <strong class="text-stone-900">The Missionary (High Openness + Agreeableness)</strong>
+                                <p class="text-xs text-stone-500">Driven by the "Why". Values Consensus. Risks burnout and indecision.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="bg-slate-200 p-2 rounded text-slate-700"><i class="ph-bold ph-sword"></i></div>
+                            <div>
+                                <strong class="text-stone-900">The Mercenary (High Conscientiousness + Low Agreeableness)</strong>
+                                <p class="text-xs text-stone-500">Driven by the "How". Values Consent. Risks alienation and toxicity.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Radar Chart -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200">
+                    <h3 class="text-center text-sm font-bold text-stone-400 uppercase tracking-widest mb-4">Archetype Comparison</h3>
+                    <div class="chart-container">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: ORG DESIGN (Interactive Re-Org) -->
+    <section id="org-design" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <span class="bg-orange-600 text-white w-8 h-8 rounded inline-flex items-center justify-center text-lg font-sans mb-4">2</span>
+                <h2 class="text-3xl font-bold text-stone-900">Applying to Organization Design</h2>
+                <p class="text-stone-600 max-w-2xl mx-auto mt-2">
+                    Don't build functional silos (Marketing vs. Sales). Build <strong>Mission Pods</strong>. 
+                    Use the Prism Decoder results to place the right mix of personalities in each pod.
+                </p>
+            </div>
+
+            <!-- Interactive Pod Builder Visualization -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- The Old Way (Static) -->
+                <div class="bg-stone-50 p-6 rounded-xl border border-stone-200 opacity-70">
+                    <h3 class="font-bold text-stone-900 mb-4 text-center">The Cathedral (Silos)</h3>
+                    <div class="space-y-2">
+                        <div class="bg-white p-3 rounded border border-stone-200 text-center text-sm text-stone-500">VP Marketing</div>
+                        <div class="flex gap-1 justify-center">
+                            <div class="w-8 h-8 bg-orange-200 rounded-full"></div>
+                            <div class="w-8 h-8 bg-orange-200 rounded-full"></div>
+                            <div class="w-8 h-8 bg-orange-200 rounded-full"></div>
+                        </div>
+                    </div>
+                    <div class="space-y-2 mt-4">
+                        <div class="bg-white p-3 rounded border border-stone-200 text-center text-sm text-stone-500">VP Engineering</div>
+                        <div class="flex gap-1 justify-center">
+                            <div class="w-8 h-8 bg-slate-200 rounded-full"></div>
+                            <div class="w-8 h-8 bg-slate-200 rounded-full"></div>
+                            <div class="w-8 h-8 bg-slate-200 rounded-full"></div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-center mt-4 text-red-500 font-bold">Problem: Missionaries talk to Missionaries. Mercenaries talk to Mercenaries. The Mission fails.</p>
+                </div>
+
+                <!-- The New Way (Interactive) -->
+                <div class="lg:col-span-2 bg-stone-900 p-8 rounded-xl shadow-2xl relative overflow-hidden text-white">
+                    <h3 class="font-bold text-white mb-2 text-2xl font-serif">The Mission Pod</h3>
+                    <p class="text-stone-400 text-sm mb-6">A cross-functional team designed for a specific outcome.</p>
+
+                    <!-- Pod Visual -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <!-- Role 1: Lead -->
+                        <div class="bg-stone-800 p-4 rounded-lg border border-stone-700 text-center group hover:bg-stone-700 transition">
+                            <div class="text-xs text-orange-400 font-bold uppercase mb-2">Pod Leader</div>
+                            <div class="w-12 h-12 bg-white text-stone-900 rounded-full mx-auto flex items-center justify-center font-bold mb-2">
+                                <i class="ph-bold ph-star"></i>
+                            </div>
+                            <p class="text-xs text-stone-300">Requires Integrated Profile</p>
+                            <p class="text-[10px] text-stone-500 mt-1">High O, Mod C, Mod A</p>
+                        </div>
+
+                        <!-- Role 2: Vision -->
+                        <div class="bg-stone-800 p-4 rounded-lg border border-stone-700 text-center group hover:bg-stone-700 transition">
+                            <div class="text-xs text-orange-400 font-bold uppercase mb-2">The Evangelist</div>
+                            <div class="w-12 h-12 bg-orange-600 text-white rounded-full mx-auto flex items-center justify-center font-bold mb-2">M</div>
+                            <p class="text-xs text-stone-300">Primary Missionary</p>
+                            <p class="text-[10px] text-stone-500 mt-1">High O, High A</p>
+                        </div>
+
+                        <!-- Role 3: Ops -->
+                        <div class="bg-stone-800 p-4 rounded-lg border border-stone-700 text-center group hover:bg-stone-700 transition">
+                            <div class="text-xs text-slate-400 font-bold uppercase mb-2">The Operator</div>
+                            <div class="w-12 h-12 bg-slate-600 text-white rounded-full mx-auto flex items-center justify-center font-bold mb-2">M</div>
+                            <p class="text-xs text-stone-300">Primary Mercenary</p>
+                            <p class="text-[10px] text-stone-500 mt-1">High C, Low N</p>
+                        </div>
+
+                        <!-- Role 4: Speed -->
+                        <div class="bg-stone-800 p-4 rounded-lg border border-stone-700 text-center group hover:bg-stone-700 transition">
+                            <div class="text-xs text-slate-400 font-bold uppercase mb-2">The Breaker</div>
+                            <div class="w-12 h-12 bg-slate-500 text-white rounded-full mx-auto flex items-center justify-center font-bold mb-2">X</div>
+                            <p class="text-xs text-stone-300">Agitator/Fixer</p>
+                            <p class="text-[10px] text-stone-500 mt-1">Low A, High E</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JS Logic -->
+    <script>
+        // --- PRISM DECODER LOGIC ---
+        // This takes OCEAN inputs and maps them to M&M IP concepts
+        
+        const inputs = ['o', 'c', 'e', 'a', 'n'];
+        
+        function updateAnalysis() {
+            // 1. Get Values
+            const scores = {};
+            inputs.forEach(k => {
+                scores[k] = parseInt(document.getElementById(`input-${k}`).value);
+                document.getElementById(`val-${k}`).innerText = scores[k] + '%';
+            });
+
+            // 2. Calculate M&M Propensity (The "Algorithm")
+            // Missionary Drivers: Openness (Idealism), Agreeableness (Consensus), Neuroticism (Sensitivity/Martyrdom risk)
+            // Mercenary Drivers: Conscientiousness (Execution), Low Agreeableness (Pragmatism/Consent), Low Neuroticism (Stability)
+            
+            // Note: In this IP, High Agreeableness is a strong Missionary trait (Consensus). Low Agreeableness is Mercenary (Consent/Conflict).
+            
+            let missionaryScore = (scores.o * 1.5 + scores.a * 1.2 + scores.n * 0.5) / 3.2;
+            let mercenaryScore = (scores.c * 1.5 + (100 - scores.a) * 1.2 + (100 - scores.n) * 0.5) / 3.2;
+            
+            // Normalize slightly to fill bars
+            const total = missionaryScore + mercenaryScore;
+            const mPct = Math.round((missionaryScore / total) * 100);
+            const mercPct = 100 - mPct;
+
+            // 3. Update Visuals
+            document.getElementById('score-miss').innerText = mPct + '%';
+            document.getElementById('score-merc').innerText = mercPct + '%';
+            document.getElementById('bar-miss').style.width = mPct + '%';
+            document.getElementById('bar-merc').style.width = mercPct + '%';
+
+            // 4. Determine Archetype Title & Text
+            let title = "";
+            let desc = "";
+            let role = "";
+            let risk = "";
+            let coach = "";
+
+            if (mPct > 65) {
+                // High Missionary
+                title = "The True Believer (Missionary)";
+                desc = "Driven by high Idealism (Openness) and a need for Consensus (Agreeableness). Sees the infinite possibilities but may struggle to execute efficiently.";
+                role = "Product Visionary, Brand Evangelist, Culture Lead. Needs a Mercenary deputy to handle operations.";
+                risk = "The Frozen Middle. This profile will delay decisions to keep everyone happy. Risk of burnout from taking on too much emotional weight.";
+                coach = "Challenge them to seek 'Consent' rather than 'Consensus'. Teach them that saying 'No' is necessary to protect the mission.";
+            } else if (mercPct > 65) {
+                // High Mercenary
+                title = "The Ruthless Operator (Mercenary)";
+                desc = "Driven by Pragmatism (Low Agreeableness) and Execution (Conscientiousness). Focuses on the 'How' and winning the finite game. Indifferent to feelings.";
+                role = "Sales Closer, Turnaround Ops, Crisis Management. Needs a Missionary leader to provide the 'Why'.";
+                risk = "Toxic Efficiency. May win the battle but lose the war by burning out the team. Can become sociopathic if unchecked.";
+                coach = "Force them to pause and explain the 'Why' before acting. Coach on Emotional Intelligence to prevent team alienation.";
+            } else {
+                // Integrated / Balanced
+                title = "The Integrated Leader";
+                desc = "A rare balance. High Conscientiousness enables execution, while moderate Openness/Agreeableness maintains the vision without getting stuck.";
+                role = "Pod Leader, CEO, GM. Capable of switching between modes depending on the context.";
+                risk = "Cognitive Load. Maintaining this balance requires constant energy. Watch for fatigue-driven lapses into their dominant natural trait.";
+                coach = "Focus on identifying which mode is needed *right now*. 'Do we need a hug (Missionary) or a decision (Mercenary)?'";
+            }
+
+            // Nuance Checks (The "Prism" effect)
+            if (scores.o > 80 && scores.c > 80) {
+                desc += " **Rare Combo:** High Vision + High Discipline makes for a potent founder profile.";
+            }
+            if (scores.n > 80) {
+                risk += " **High Sensitivity:** High Neuroticism amplifies the risk of taking feedback personally.";
+            }
+
+            // Update DOM
+            document.getElementById('result-title').innerText = title;
+            document.getElementById('result-desc').innerText = desc;
+            document.getElementById('rec-role').innerText = role;
+            document.getElementById('rec-risk').innerText = risk;
+            document.getElementById('rec-coach').innerText = coach;
+        }
+
+        function resetSliders() {
+            inputs.forEach(k => {
+                document.getElementById(`input-${k}`).value = 50;
+                document.getElementById(`val-${k}`).innerText = '50%';
+            });
+            updateAnalysis();
+        }
+
+        // --- RADAR CHART LOGIC ---
+        const radarCtx = document.getElementById('radarChart').getContext('2d');
+        const radarChart = new Chart(radarCtx, {
+            type: 'radar',
+            data: {
+                labels: ['Openness (Vision)', 'Conscientiousness (Work)', 'Extraversion (Voice)', 'Agreeableness (Harmony)', 'Stability (Low N)'],
+                datasets: [
+                    {
+                        label: 'Missionary Archetype',
+                        data: [90, 40, 60, 90, 40],
+                        borderColor: 'rgba(234, 88, 12, 1)', // Orange
+                        backgroundColor: 'rgba(234, 88, 12, 0.2)',
+                        borderWidth: 2
+                    },
+                    {
+                        label: 'Mercenary Archetype',
+                        data: [30, 95, 70, 20, 90],
+                        borderColor: 'rgba(71, 85, 105, 1)', // Slate
+                        backgroundColor: 'rgba(71, 85, 105, 0.2)',
+                        borderWidth: 2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: { color: '#e5e7eb' },
+                        grid: { color: '#e5e7eb' },
+                        pointLabels: {
+                            font: { size: 10, family: 'Inter' },
+                            color: '#4b5563'
+                        },
+                        ticks: { display: false }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        labels: { font: { family: 'Inter' } }
+                    }
+                }
+            }
+        });
+
+        // Initialize
+        updateAnalysis();
+
+    </script>
+</body>
+</html>

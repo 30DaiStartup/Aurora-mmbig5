@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Missionary & The Mercenary | Interactive Framework</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Icons (Phosphor Icons - Lightweight, No SVG file dependency) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fafaf9; /* Stone-50 */
+            color: #44403c; /* Stone-700 */
+        }
+        h1, h2, h3, h4, blockquote {
+            font-family: 'Merriweather', serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (max-width: 640px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        /* Custom Scrollbar for cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d6d3d1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a8a29e;
+        }
+        .tab-active {
+            border-bottom: 2px solid #ea580c; /* Orange-600 */
+            color: #ea580c;
+            font-weight: 600;
+        }
+        .tab-inactive {
+            color: #78716c;
+            border-bottom: 2px solid transparent;
+        }
+        .tab-inactive:hover {
+            color: #44403c;
+        }
+        
+        /* Organization Diagram Styles */
+        .node {
+            transition: all 0.5s ease-in-out;
+        }
+    </style>
+
+    <!-- Chosen Palette: Warm Neutrals (Stone) with Amber (Missionary) and Slate (Mercenary) accents -->
+    <!-- Application Structure Plan: 
+         1. Hero: Title and Core Definition.
+         2. Mindset Explorer: Radar chart interactive to define terms.
+         3. The Org Structure: Visual toggle between "Silos" and "Pods".
+         4. Talent Prism: Grid of traits.
+         5. Tactics: OODA loop stepper.
+         Rationale: Moves from the Individual (Mindset) to the Group (Org) to the Specific Actions (Tactics).
+    -->
+    <!-- Visualization & Content Choices:
+         - Radar Chart: To show the multi-dimensional nature of the two profiles.
+         - CSS Grid Visualization: To show Org Structure changes without SVG.
+         - Interactive Cards: To handle dense definitions in 'The Prism' section.
+         - Progress Stepper: For the OODA loop.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-stone-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-xl font-bold text-stone-800 tracking-tight font-serif">M&M <span class="text-orange-600">Framework</span></span>
+                </div>
+                <div class="flex items-center space-x-8 hidden md:flex text-sm font-medium text-stone-600">
+                    <a href="#mindsets" class="hover:text-orange-600 transition-colors">The Mindsets</a>
+                    <a href="#organization" class="hover:text-orange-600 transition-colors">Organization</a>
+                    <a href="#talent" class="hover:text-orange-600 transition-colors">Talent (Prism)</a>
+                    <a href="#tactics" class="hover:text-orange-600 transition-colors">Tactics</a>
+                    <a href="prismocean.html" class="bg-orange-600 text-white px-3 py-1.5 rounded-md hover:bg-orange-700 transition-colors">PrismOcean Tool</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="bg-stone-50 pt-16 pb-12">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-stone-900 mb-6 leading-tight">
+                The <span class="text-orange-600">Missionary</span> & The <span class="text-slate-600">Mercenary</span>
+            </h1>
+            <p class="text-lg md:text-xl text-stone-600 mb-8 max-w-2xl mx-auto leading-relaxed">
+                Organizations are torn between two opposing forces: the <strong>Idealist</strong> who sees infinite possibility, and the <strong>Pragmatist</strong> who demands finite victory. True high performance is not choosing one, but integrating both.
+            </p>
+            <div class="flex justify-center gap-4">
+                <button onclick="document.getElementById('mindsets').scrollIntoView({behavior: 'smooth'})" class="px-6 py-3 bg-stone-900 text-white font-medium rounded-lg hover:bg-stone-800 transition-colors shadow-lg">
+                    Explore the Framework
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECTION 1: The Mindsets (Radar Chart) -->
+    <section id="mindsets" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-stone-900 mb-4">The Duality of Leadership</h2>
+                <p class="text-stone-600 max-w-3xl mx-auto">
+                    Every leader and employee possesses two primary mindsets. The <strong>Missionary</strong> is driven by "Why" and the Infinite Game. The <strong>Mercenary</strong> is driven by "How" and the Finite Game. Explore the profiles below to understand the strengths and shadow sides of each.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Controls & Description -->
+                <div class="space-y-6">
+                    <div class="flex space-x-2 bg-stone-100 p-1 rounded-lg inline-flex w-full md:w-auto">
+                        <button onclick="updateArchetype('missionary')" id="btn-missionary" class="flex-1 px-4 py-2 rounded-md text-sm font-medium transition-all bg-white shadow-sm text-orange-700">The Missionary</button>
+                        <button onclick="updateArchetype('mercenary')" id="btn-mercenary" class="flex-1 px-4 py-2 rounded-md text-sm font-medium text-stone-500 hover:text-stone-900 transition-all">The Mercenary</button>
+                        <button onclick="updateArchetype('integrated')" id="btn-integrated" class="flex-1 px-4 py-2 rounded-md text-sm font-medium text-stone-500 hover:text-stone-900 transition-all">Integrated</button>
+                    </div>
+
+                    <div id="archetype-content" class="bg-stone-50 border border-stone-200 rounded-xl p-6 shadow-sm min-h-[300px]">
+                        <h3 id="arch-title" class="text-2xl font-bold text-stone-900 mb-2">The Missionary</h3>
+                        <p id="arch-quote" class="italic text-stone-500 mb-4 font-serif">"Driven by a higher calling you'll seldom take credit for."</p>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="text-sm font-bold text-stone-900 uppercase tracking-wide">Core Traits</h4>
+                                <p id="arch-traits" class="text-stone-700 mt-1">Idealism, Infinite Possibility, Sacrifice, Consensus-seeking.</p>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-stone-900 uppercase tracking-wide">The "Shadow" Side</h4>
+                                <p id="arch-shadow" class="text-stone-700 mt-1">Burnout, Martyrdom, The "Frozen Middle" (Analysis Paralysis), inability to prioritize.</p>
+                            </div>
+                            <div class="pt-2">
+                                <span id="arch-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-800">
+                                    Focus: The Infinite Game
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Radar Chart -->
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-stone-100 flex flex-col justify-center">
+                    <div class="chart-container">
+                        <canvas id="mindsetRadar"></canvas>
+                    </div>
+                    <p class="text-center text-xs text-stone-400 mt-4">Values represent relative intensity of traits (0-100)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: The Frozen Middle (Bar Chart) -->
+    <section class="py-16 bg-stone-50 border-y border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                <div class="lg:col-span-1">
+                    <h2 class="text-2xl font-bold text-stone-900 mb-4">The Danger: The Frozen Middle</h2>
+                    <p class="text-stone-600 mb-6">
+                        When Missionaries dominate without Mercenary pragmatism, organizations hit the "Frozen Middle." This is where the desire for <strong>Consensus</strong> (everyone agrees) halts progress. 
+                    </p>
+                    <p class="text-stone-600 mb-6">
+                        The Mercenary intervenes by seeking <strong>Consent</strong> (permission from key operators) rather than Consensus, maintaining forward momentum.
+                    </p>
+                    <div class="bg-white p-4 rounded-lg border-l-4 border-red-500 shadow-sm">
+                        <p class="text-sm font-bold text-red-700 mb-1">Key Insight</p>
+                        <p class="text-sm text-stone-600 italic">"If your Missionary doesn't prioritize, it's all too easy to burn out as we fight against forces we can't control."</p>
+                    </div>
+                </div>
+                <div class="lg:col-span-2 bg-white p-6 rounded-xl shadow-sm border border-stone-200">
+                    <h3 class="text-lg font-bold text-stone-800 mb-4 text-center">Impact of Decision Models on Speed & Stakeholders</h3>
+                    <div class="chart-container">
+                        <canvas id="consensusChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: Organization (Visual Toggle) -->
+    <section id="organization" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-stone-900 mb-4">Structure: Cathedrals vs. Pods</h2>
+                <p class="text-stone-600 max-w-3xl mx-auto">
+                    Traditional "Functional" hierarchies (Cathedrals) create silos where Missionaries get stuck. The modern "Mission" structure (Pods) aligns diverse talents around a single specific outcome.
+                </p>
+            </div>
+
+            <!-- Toggle Structure -->
+            <div class="flex justify-center mb-8">
+                <div class="bg-stone-100 p-1 rounded-lg inline-flex">
+                    <button onclick="setOrgView('cathedral')" id="btn-cathedral" class="px-6 py-2 rounded-md text-sm font-medium bg-white text-stone-900 shadow-sm transition-all">Functional Hierarchy</button>
+                    <button onclick="setOrgView('pod')" id="btn-pod" class="px-6 py-2 rounded-md text-sm font-medium text-stone-500 hover:text-stone-900 transition-all">Mission Pods</button>
+                </div>
+            </div>
+
+            <!-- Visualization Area -->
+            <div class="relative bg-stone-50 border border-stone-200 rounded-xl h-[500px] overflow-hidden flex items-center justify-center p-4">
+                
+                <!-- Diagram Container -->
+                <div id="org-visual-container" class="relative w-full max-w-3xl h-full transition-all duration-700">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Explanation Overlay -->
+                <div id="org-explanation" class="absolute bottom-6 left-6 right-6 bg-white/90 backdrop-blur p-4 rounded-lg border border-stone-200 shadow-lg md:max-w-xl mx-auto text-center">
+                    <h4 class="font-bold text-stone-900" id="org-exp-title">The Functional Cathedral</h4>
+                    <p class="text-sm text-stone-600 mt-1" id="org-exp-text">Departments are siloed. Marketing speaks to Marketing. Engineering speaks to Engineering. The "Mission" gets lost in translation between layers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: The Prism (Talent) -->
+    <section id="talent" class="py-16 bg-stone-900 text-stone-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold text-white mb-4">The Prism: Talent Framework</h2>
+                <p class="text-stone-400 max-w-2xl">
+                    To build a Missionary + Mercenary organization, you need raw material. We call this "The Prism." These are the traits that refract the organization's mission into successful spectrums of light.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-stone-800 p-6 rounded-lg border border-stone-700 card-hover group cursor-pointer" onclick="toggleCard(this)">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Coachability</h3>
+                        <i class="ph ph-ear text-orange-500 text-2xl"></i>
+                    </div>
+                    <p class="text-stone-400 text-sm">The ability to absorb feedback and correct course immediately. Essential for the OODA loop.</p>
+                    <div class="hidden mt-4 pt-4 border-t border-stone-700 text-sm text-stone-300 animate-fade-in">
+                        <strong>Why it matters:</strong> Without this, the Mercenary cannot orient, and the Missionary cannot improve. It is the foundation of growth.
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-stone-800 p-6 rounded-lg border border-stone-700 card-hover group cursor-pointer" onclick="toggleCard(this)">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Curiosity</h3>
+                        <i class="ph ph-magnifying-glass text-orange-500 text-2xl"></i>
+                    </div>
+                    <p class="text-stone-400 text-sm">A hunger to understand the "Why" and the "How". Drivers of the Infinite Game.</p>
+                    <div class="hidden mt-4 pt-4 border-t border-stone-700 text-sm text-stone-300 animate-fade-in">
+                        <strong>Why it matters:</strong> Curiosity prevents the organization from becoming stagnant. It fuels the Missionary's vision.
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-stone-800 p-6 rounded-lg border border-stone-700 card-hover group cursor-pointer" onclick="toggleCard(this)">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Intelligence</h3>
+                        <i class="ph ph-brain text-orange-500 text-2xl"></i>
+                    </div>
+                    <p class="text-stone-400 text-sm">Raw processing power. The ability to synthesize complex data into simple decisions.</p>
+                    <div class="hidden mt-4 pt-4 border-t border-stone-700 text-sm text-stone-300 animate-fade-in">
+                        <strong>Why it matters:</strong> The modern world is complex. Intelligence allows the Mercenary to find the path to victory through the noise.
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-stone-800 p-6 rounded-lg border border-stone-700 card-hover group cursor-pointer" onclick="toggleCard(this)">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Work Ethic</h3>
+                        <i class="ph ph-hammer text-orange-500 text-2xl"></i>
+                    </div>
+                    <p class="text-stone-400 text-sm">The capacity for sustained effort. The engine of the Mercenary.</p>
+                    <div class="hidden mt-4 pt-4 border-t border-stone-700 text-sm text-stone-300 animate-fade-in">
+                        <strong>Why it matters:</strong> Ideas are cheap. Execution is expensive. Work ethic bridges the gap between the two.
+                    </div>
+                </div>
+
+                 <!-- Card 5 -->
+                 <div class="bg-stone-800 p-6 rounded-lg border border-stone-700 card-hover group cursor-pointer" onclick="toggleCard(this)">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Emotional Intelligence</h3>
+                        <i class="ph ph-heart text-orange-500 text-2xl"></i>
+                    </div>
+                    <p class="text-stone-400 text-sm">Understanding self and others. The glue of the Missionary.</p>
+                    <div class="hidden mt-4 pt-4 border-t border-stone-700 text-sm text-stone-300 animate-fade-in">
+                        <strong>Why it matters:</strong> Without EQ, the Mercenary becomes toxic. EQ enables leadership, empathy, and sustainable teams.
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="bg-stone-800 p-6 rounded-lg border border-stone-700 card-hover group flex items-center justify-center text-center">
+                   <div>
+                        <p class="text-stone-500 text-sm uppercase tracking-widest mb-2">The Standard</p>
+                        <p class="text-white font-serif italic">"Trust, Transparency, Meritocracy"</p>
+                   </div>
+                </div>
+            </div>
+            <p class="text-center text-stone-500 text-xs mt-6">Click cards to reveal details</p>
+        </div>
+    </section>
+
+    <!-- SECTION 5: Tactics (OODA Loop) -->
+    <section id="tactics" class="py-16 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-stone-900 mb-2">Tactical Execution: The OODA Loop</h2>
+                <p class="text-stone-600">The cycle of the Mercenary in service of the Missionary's vision.</p>
+            </div>
+
+            <!-- Stepper Component -->
+            <div class="relative">
+                <!-- Connecting Line -->
+                <div class="absolute left-0 top-1/2 -translate-y-1/2 w-full h-1 bg-stone-200 hidden md:block z-0"></div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative z-10">
+                    <!-- Step 1 -->
+                    <div class="bg-white p-6 rounded-lg border border-stone-200 shadow-sm text-center card-hover cursor-pointer" onclick="setOodaStep(0)">
+                        <div class="w-12 h-12 bg-slate-800 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-xl font-bold border-4 border-white">O</div>
+                        <h3 class="font-bold text-stone-900">Observe</h3>
+                        <p class="text-xs text-stone-500 mt-2">See the battlefield clearly. Remove bias.</p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="bg-white p-6 rounded-lg border border-stone-200 shadow-sm text-center card-hover cursor-pointer" onclick="setOodaStep(1)">
+                        <div class="w-12 h-12 bg-slate-700 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-xl font-bold border-4 border-white">O</div>
+                        <h3 class="font-bold text-stone-900">Orient</h3>
+                        <p class="text-xs text-stone-500 mt-2">Contextualize data against the Mission.</p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="bg-white p-6 rounded-lg border border-stone-200 shadow-sm text-center card-hover cursor-pointer" onclick="setOodaStep(2)">
+                        <div class="w-12 h-12 bg-orange-600 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-xl font-bold border-4 border-white">D</div>
+                        <h3 class="font-bold text-stone-900">Decide</h3>
+                        <p class="text-xs text-stone-500 mt-2">Hypothesis based on best available info.</p>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="bg-white p-6 rounded-lg border border-stone-200 shadow-sm text-center card-hover cursor-pointer" onclick="setOodaStep(3)">
+                        <div class="w-12 h-12 bg-orange-500 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-xl font-bold border-4 border-white">A</div>
+                        <h3 class="font-bold text-stone-900">Act</h3>
+                        <p class="text-xs text-stone-500 mt-2">Execute ruthlessly. Then repeat.</p>
+                    </div>
+                </div>
+                
+                <!-- Dynamic Text Area for OODA -->
+                <div id="ooda-detail" class="mt-8 bg-stone-50 p-6 rounded-xl border-l-4 border-slate-800 text-stone-700 text-center transition-all duration-300">
+                    <h4 class="font-bold text-lg mb-2">Click a step above to explore details.</h4>
+                    <p class="text-sm">The OODA loop is continuous. Speed through the loop creates competitive advantage.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-stone-400 py-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="mb-4 font-serif text-lg text-stone-200">"Are you the Missionary who will sacrifice yourself, or the Mercenary who will fight to win?"</p>
+            <p class="text-sm">Based on "The Missionary and The Mercenary" Concepts.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- 1. RADAR CHART LOGIC ---
+        const radarCtx = document.getElementById('mindsetRadar').getContext('2d');
+        
+        // Data presets
+        const archetypes = {
+            missionary: {
+                label: 'The Pure Missionary',
+                data: [95, 20, 90, 30, 90, 20], // Idealism, Pragmatism, Consensus, Action, Sacrifice, Winning
+                color: 'rgba(234, 88, 12, 0.7)', // Orange
+                borderColor: 'rgba(234, 88, 12, 1)',
+                title: "The Missionary",
+                quote: "\"Driven by a higher calling you'll seldom take credit for.\"",
+                traits: "High Idealism, Sacrifice for the Cause, Infinite Timeline.",
+                shadow: "Burnout, Martyrdom, 'The Frozen Middle', Analysis Paralysis.",
+                badge: "Focus: The Infinite Game",
+                badgeColor: "bg-orange-100 text-orange-800"
+            },
+            mercenary: {
+                label: 'The Pure Mercenary',
+                data: [20, 95, 20, 90, 30, 95],
+                color: 'rgba(51, 65, 85, 0.7)', // Slate
+                borderColor: 'rgba(51, 65, 85, 1)',
+                title: "The Mercenary",
+                quote: "\"No regrets ignoring stakeholders who don't matter to success.\"",
+                traits: "High Pragmatism, Decisive Action, Finite Timeline, Winning.",
+                shadow: "Sociopathy, Short-termism, Alienation of team, Lack of 'Why'.",
+                badge: "Focus: The Finite Game",
+                badgeColor: "bg-slate-100 text-slate-800"
+            },
+            integrated: {
+                label: 'The Integrated Leader',
+                data: [85, 85, 50, 85, 60, 85],
+                color: 'rgba(22, 163, 74, 0.7)', // Green
+                borderColor: 'rgba(22, 163, 74, 1)',
+                title: "The Integrated Leader",
+                quote: "\"Flexing your newfound Missionary + Mercenary leaves you hopeful.\"",
+                traits: "Balances Idealism with Pragmatism. Seeks Consent, not Consensus.",
+                shadow: "Requires constant energy to maintain balance. High cognitive load.",
+                badge: "Focus: Winning the Infinite Game",
+                badgeColor: "bg-green-100 text-green-800"
+            }
+        };
+
+        const mindsetChart = new Chart(radarCtx, {
+            type: 'radar',
+            data: {
+                labels: ['Idealism', 'Pragmatism', 'Consensus', 'Decisive Action', 'Sacrifice', 'Focus on Winning'],
+                datasets: [{
+                    label: archetypes.missionary.label,
+                    data: archetypes.missionary.data,
+                    backgroundColor: archetypes.missionary.color,
+                    borderColor: archetypes.missionary.borderColor,
+                    borderWidth: 2,
+                    pointBackgroundColor: '#fff',
+                    pointBorderColor: archetypes.missionary.borderColor,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: { color: '#e7e5e4' },
+                        grid: { color: '#e7e5e4' },
+                        pointLabels: {
+                            font: { size: 12, family: 'Inter' },
+                            color: '#44403c'
+                        },
+                        ticks: { display: false, max: 100 }
+                    }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+
+        function updateArchetype(type) {
+            const data = archetypes[type];
+            
+            // Update UI Text
+            document.getElementById('arch-title').textContent = data.title;
+            document.getElementById('arch-quote').textContent = data.quote;
+            document.getElementById('arch-traits').textContent = data.traits;
+            document.getElementById('arch-shadow').textContent = data.shadow;
+            const badge = document.getElementById('arch-badge');
+            badge.textContent = data.badge;
+            badge.className = `inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${data.badgeColor}`;
+
+            // Update Buttons
+            ['missionary', 'mercenary', 'integrated'].forEach(k => {
+                const btn = document.getElementById(`btn-${k}`);
+                if (k === type) {
+                    btn.classList.remove('text-stone-500', 'bg-white');
+                    btn.classList.add('bg-white', 'shadow-sm', 'text-stone-900', 'ring-1', 'ring-stone-200');
+                    if(type === 'missionary') btn.classList.add('text-orange-700');
+                    if(type === 'mercenary') btn.classList.add('text-slate-700');
+                    if(type === 'integrated') btn.classList.add('text-green-700');
+                } else {
+                    btn.classList.remove('bg-white', 'shadow-sm', 'text-stone-900', 'ring-1', 'ring-stone-200', 'text-orange-700', 'text-slate-700', 'text-green-700');
+                    btn.classList.add('text-stone-500');
+                }
+            });
+
+            // Update Chart
+            mindsetChart.data.datasets[0].label = data.label;
+            mindsetChart.data.datasets[0].data = data.data;
+            mindsetChart.data.datasets[0].backgroundColor = data.color;
+            mindsetChart.data.datasets[0].borderColor = data.borderColor;
+            mindsetChart.data.datasets[0].pointBorderColor = data.borderColor;
+            mindsetChart.update();
+        }
+
+        // --- 2. BAR CHART LOGIC (Frozen Middle) ---
+        const consensusCtx = document.getElementById('consensusChart').getContext('2d');
+        new Chart(consensusCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Pure Missionary (Consensus)', 'Pure Mercenary (Command)', 'Integrated (Consent)'],
+                datasets: [
+                    {
+                        label: 'Speed of Decision (Hours)',
+                        data: [72, 2, 12], // Slow, Fast, Balanced
+                        backgroundColor: '#fb923c', // Orange-400
+                        yAxisID: 'y',
+                    },
+                    {
+                        label: 'Stakeholder Alignment (%)',
+                        data: [90, 40, 85], // High, Low, Good Enough
+                        backgroundColor: '#64748b', // Slate-500
+                        yAxisID: 'y1',
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            afterBody: (context) => {
+                                if (context[0].label.includes('Missionary')) return "Result: Stuck in analysis.";
+                                if (context[0].label.includes('Mercenary')) return "Result: Fast but alienating.";
+                                return "Result: Sustainable progress.";
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        type: 'linear',
+                        display: true,
+                        position: 'left',
+                        title: { display: true, text: 'Speed (Lower is Faster)' }
+                    },
+                    y1: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        grid: { drawOnChartArea: false },
+                        title: { display: true, text: 'Alignment %' }
+                    }
+                }
+            }
+        });
+
+        // --- 3. ORG CHART VISUALIZATION LOGIC ---
+        const orgContainer = document.getElementById('org-visual-container');
+        const orgExpTitle = document.getElementById('org-exp-title');
+        const orgExpText = document.getElementById('org-exp-text');
+
+        function setOrgView(view) {
+            orgContainer.innerHTML = ''; // Clear current
+            
+            // Button Styles
+            const btnCat = document.getElementById('btn-cathedral');
+            const btnPod = document.getElementById('btn-pod');
+            
+            if (view === 'cathedral') {
+                btnCat.classList.add('bg-white', 'text-stone-900', 'shadow-sm');
+                btnCat.classList.remove('text-stone-500');
+                btnPod.classList.remove('bg-white', 'text-stone-900', 'shadow-sm');
+                btnPod.classList.add('text-stone-500');
+
+                orgExpTitle.textContent = "The Functional Cathedral";
+                orgExpText.textContent = "Siloed departments. Decisions travel up and down slowly. Ideal for stability, bad for speed.";
+
+                // Render Cathedral (Pyramid/Columns)
+                const departments = ['Marketing', 'Product', 'Sales', 'Support'];
+                let html = '<div class="flex h-full w-full gap-4 justify-center items-end pb-12">';
+                departments.forEach((dept, i) => {
+                    html += `
+                        <div class="flex flex-col items-center gap-2 w-1/5 animate-slide-up" style="animation-delay: ${i*100}ms">
+                            <div class="w-full h-12 bg-slate-800 rounded flex items-center justify-center text-white text-xs font-bold shadow-lg z-10">VP ${dept[0]}</div>
+                            <div class="w-full h-8 bg-slate-600 rounded opacity-80"></div>
+                            <div class="w-full h-8 bg-slate-500 rounded opacity-70"></div>
+                            <div class="w-full h-8 bg-slate-400 rounded opacity-60"></div>
+                            <div class="w-full h-8 bg-slate-300 rounded opacity-50"></div>
+                            <div class="mt-2 text-xs text-stone-500 font-bold uppercase tracking-wider">${dept}</div>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+                orgContainer.innerHTML = html;
+
+            } else {
+                btnPod.classList.add('bg-white', 'text-stone-900', 'shadow-sm');
+                btnPod.classList.remove('text-stone-500');
+                btnCat.classList.remove('bg-white', 'text-stone-900', 'shadow-sm');
+                btnCat.classList.add('text-stone-500');
+
+                orgExpTitle.textContent = "The Mission Pod";
+                orgExpText.textContent = "Cross-functional teams united by a single outcome (e.g., 'Launch Product X'). High autonomy.";
+
+                // Render Pods (Clusters)
+                const pods = ['Mission Alpha', 'Mission Beta'];
+                let html = '<div class="flex h-full w-full gap-8 justify-center items-center">';
+                pods.forEach((pod, i) => {
+                    html += `
+                        <div class="relative w-48 h-48 border-2 border-dashed border-orange-300 rounded-full flex items-center justify-center animate-pulse-slow">
+                            <div class="absolute -top-4 bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-xs font-bold">${pod}</div>
+                            <!-- Members -->
+                            <div class="absolute top-4 left-8 w-8 h-8 bg-slate-700 rounded-full flex items-center justify-center text-white text-[10px]" title="Eng">E</div>
+                            <div class="absolute top-4 right-8 w-8 h-8 bg-orange-600 rounded-full flex items-center justify-center text-white text-[10px]" title="Mkt">M</div>
+                            <div class="absolute bottom-4 left-8 w-8 h-8 bg-stone-600 rounded-full flex items-center justify-center text-white text-[10px]" title="Sales">S</div>
+                            <div class="absolute bottom-4 right-8 w-8 h-8 bg-slate-500 rounded-full flex items-center justify-center text-white text-[10px]" title="Prod">P</div>
+                            <!-- Commander -->
+                            <div class="w-12 h-12 bg-stone-900 rounded-full flex items-center justify-center text-white text-xs font-bold shadow-lg z-10 border-2 border-orange-500">LDR</div>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+                orgContainer.innerHTML = html;
+            }
+        }
+        // Init Org View
+        setOrgView('cathedral');
+
+        // --- 4. TALENT CARDS LOGIC ---
+        function toggleCard(card) {
+            const detail = card.querySelector('.animate-fade-in');
+            detail.classList.toggle('hidden');
+        }
+
+        // --- 5. OODA LOGIC ---
+        const oodaSteps = [
+            { title: "Observe", text: "The Mercenary looks at the raw data. No wishful thinking. What is actually happening? Are sales down? Is morale low? Strip away the narrative." },
+            { title: "Orient", text: "Connect the data to the Mission. 'Sales are down, which threatens our ability to fund the Idealist vision.' This step contextualizes the raw data." },
+            { title: "Decide", text: "Create a hypothesis. 'We will pivot marketing to focus on X.' It doesn't need to be perfect, it needs to be actionable. Consensus is not required here, only Consent." },
+            { title: "Act", text: "Deploy resources immediately. Test the hypothesis. Then, immediately loop back to 'Observe' to see if the action worked." }
+        ];
+
+        function setOodaStep(index) {
+            const detailBox = document.getElementById('ooda-detail');
+            const data = oodaSteps[index];
+            
+            // Fade out effect simulation
+            detailBox.style.opacity = '0.5';
+            
+            setTimeout(() => {
+                detailBox.innerHTML = `
+                    <div class="flex items-center justify-center gap-3 mb-2">
+                        <span class="text-orange-600 font-bold text-xl">${data.title}</span>
+                    </div>
+                    <p class="text-stone-700 max-w-lg mx-auto">${data.text}</p>
+                `;
+                detailBox.style.opacity = '1';
+            }, 150);
+        }
+
+        // Initial Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            updateArchetype('missionary');
+        });
+
+    </script>
+</body>
+</html>
